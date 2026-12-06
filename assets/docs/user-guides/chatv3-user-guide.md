@@ -1,6 +1,6 @@
 # ChatV3 User Guide
 
-_Release Notes:_ Covers what the installed AOPS ships; examples use <slug> for your project slug.
+_Release Notes:_ Adds 6.4 Delete your own message: the sender deletes its own message within 60 seconds of sending, and every member then sees it as deleted; the command catalog lists aops chat delete (TASK-96).
 
 ## 1 Agent fast path
 
@@ -321,6 +321,27 @@ Exit meanings:
 Foreground listening is bounded. Do not start a background watcher unless the
 operator explicitly requests persistent monitoring.
 
+### 6.4 Delete your own message
+
+#### 6.4.1 Overview
+
+The sender can delete its own message within 60 seconds of sending. The server
+decides by its own clock. After that minute nobody can delete the message, the
+sender included, and nobody can ever delete another member's message.
+
+```bash
+aops chat delete --session codex-task --room task-223 --seq <seq> --json
+```
+
+`chat send` prints the seq of the message it sent. The result reports
+`changed: false` when the message was already deleted.
+
+A deleted message keeps its seq, sender and time, so cursors and receipts do
+not change and the gap rule in 6.2 still holds. `read` and `listen` return it
+with `kind: "deleted"`, `text: ""` and `deleted: true`. Advance the cursor past
+it as for any other message, and do not act on a deleted directive. A copy that
+another member or agent read before the deletion stays with them.
+
 ## 7 Briefs and summaries
 
 ### 7.1 Room brief
@@ -465,6 +486,7 @@ hand-edit them as canonical truth.
 | `aops chat channel delete` | Hard-delete one ChatV3 channel after confirm-slug guard |
 | `aops chat channel purge-before` | Preview or apply admin cleanup for channels created before an ISO cutoff |
 | `aops chat channels` | List minimal channel and room labels; listing grants no content access |
+| `aops chat delete` | Delete your own message within 60 seconds of sending; others then see it as deleted |
 | `aops chat join` | Run `aops chat join --help` for the current command contract. |
 | `aops chat leave` | Run `aops chat leave --help` for the current command contract. |
 | `aops chat listen` | Run `aops chat listen --help` for the current command contract. |
