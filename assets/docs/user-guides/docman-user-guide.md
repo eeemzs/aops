@@ -1,6 +1,6 @@
 # Docman User Guide
 
-_Release Notes:_ 7.8: the example names scopeId, which the route of document.stats-summary needs (TASK-82, FABLE-11).
+_Release Notes:_ 12.4 describes the Dashboard's Search tab, which finds a record in every project by its number, its words or its id (TASK-107).
 
 ## 1 Agent fast path
 
@@ -1049,14 +1049,16 @@ If the draft was removed or replaced, close the dialog and refresh the document 
 
 Closing a dialog, refreshing a list or selecting a group never publishes a document. Ask your agent to complete and publish the document when it is ready.
 
-### 12.4 Dashboard activity and statistics
+### 12.4 Dashboard activity, statistics and search
 
-Dashboard at /ui shows what changed in your projects. It only reads: opening it, choosing filters or refreshing never changes a record.
+Dashboard at /ui shows what changed in your projects and finds any record in them. It only reads: opening it, searching, choosing filters or refreshing never changes a record.
 
-The toolbar chooses the projects (all of them, your favorites, or the ones you pick) and the period: today, yesterday, 7, 30 or 60 days, all time, or a range of dates. The address keeps the choice, so a reload or a shared link opens the same view, and Reset brings a tab back to its defaults. Dashboard opens on Activity the first time; when you come back without filters in the address, this browser reopens the tab and the filters you left.
+The toolbar of Activity and Statistics chooses the projects (all of them, your favorites, or the ones you pick) and the period: today, yesterday, 7, 30 or 60 days, all time, or a range of dates. The address keeps the choice, so a reload or a shared link opens the same view, and Reset brings a tab back to its defaults. Dashboard opens on Activity the first time; when you come back without filters in the address, this browser reopens the one of the two you left, with its filters.
 
 Activity lists every record created or edited in the period, newest first: tasks, sprints, boards, issues, feedback, reviews, memory, discussions, skills, prompts, artifacts, resources and documents. Choose the kinds, group them by day, project or kind, and read them as a list or a table. Selecting a document opens that exact document in Docs. Removals are not listed. While the period reaches now, new changes come in every 10 seconds; Load older changes reads further back in the period.
 
 Statistics counts how much moved in the period, against the same period just before it at the same hour (today against the same hours yesterday, 7 days against the 7 days before), and what is open now: tasks completed and opened, issues resolved, reviews accepted, sprints completed and notes written, with the tasks in progress and the open issues. The details of Notes written add the documents created, the versions published and the documents the projects hold now. Choose a number to see it over time. The By project table gives each project's numbers, Docs among them, and its last change. A number that could not be read shows a dash, never a 0. While the period reaches now, the numbers refresh every minute.
+
+Search looks in every project you may open, or in the ones you choose, through all time: tasks, sprints, boards, issues, feedback, reviews, memory, discussions, skills, prompts, artifacts, resources, documents and their pages. Ctrl K (⌘ K on a Mac) opens it from every page. Type a task by its number (TASK-451, or 451 alone), a few words in any order, or the first eight letters of a record's id. Every word has to be in the record, in its title or its text; capital and Turkish letters make no difference, so gumruk finds Gümrük. Keep one kind, sort the finds or group them; the address holds the search, so a reload or a shared link shows it again. Selecting a find opens the record where it lives: a task on its board, a document at the page that holds the words. Chat messages are encrypted, so they are not searched.
 
 To read every document in a project, open its Docs tab or the Docs workbench; document groups and starter drafts behave as described above.
