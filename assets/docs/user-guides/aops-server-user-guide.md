@@ -1,6 +1,6 @@
 # AOPS Server User Guide
 
-_Release Notes:_ TASK-70 macOS: 1.1.1 tells how the app installs on a Mac, what its first start adds and how to remove it by hand (no uninstall command yet); 5.1.1 names the Mac's login item and AOPS app; 8.1.1 explains aops_server_open_saved_database_is_not_sqlite on a developer's computer.
+_Release Notes:_ TASK-77: 1.1.1 tells how to uninstall AOPS on Windows, macOS and Linux and what stays; the steps by hand are gone.
 
 ## 1 Introduction
 
@@ -16,9 +16,11 @@ Keep database URLs and passwords out of command arguments, chat, logs and tracke
 
 The AOPS app installs both programs from one file and needs no Node, npm or administrator rights: `aops-setup-<version>-win32-x64.exe` from aopslabs.com, or `irm https://downloads.aopslabs.com/aops/install.ps1 | iex` in PowerShell, on Windows, the disk image `aops-setup-<version>-darwin-arm64.dmg` from aopslabs.com on a Mac with Apple silicon, and `curl -fsSL https://downloads.aopslabs.com/aops/install.sh | sh` on Linux. It sets the Server up on this computer with a SQLite database and no sign-in, opens the Cockpit in your browser, and updates itself (section 5.1). Its programs stay in their own folder; your data is in `%LOCALAPPDATA%\AOPS\Server` on Windows, `~/Library/Application Support/AOPS/Server` on macOS and `~/.local/share/aops/server` on Linux. The app's `aops-server` takes the commands of this guide; PostgreSQL and South sign-in (sections 2.4, 2.5 and 6.2) need another AOPS installation.
 
-On a Mac, open the disk image and double-click Install AOPS. macOS asks once whether to open an app downloaded from the internet; after Open, the setup asks nothing more and opens the Cockpit. The first start puts AOPS and Stop AOPS in `~/Applications`, a login item that opens AOPS when you sign in (`aops-server autostart on|off|status`), and the `aops` and `aops-server` commands in `~/.local/bin`, with one line in `~/.zprofile` that puts that folder on the PATH of new terminals.
+On a Mac, open the disk image and double-click Install AOPS. macOS asks once whether to open an app downloaded from the internet; after Open, the setup asks nothing more and opens the Cockpit. The first start puts AOPS, Stop AOPS and Uninstall AOPS in `~/Applications`, a login item that opens AOPS when you sign in (`aops-server autostart on|off|status`), and the `aops` and `aops-server` commands in `~/.local/bin`, with one line in `~/.zprofile` that puts that folder on the PATH of new terminals.
 
-macOS has no uninstall command yet. To remove the app by hand, run `aops-server stop`, `aops-server autostart off` and `aops-server autoupdate off`. Move AOPS and Stop AOPS from `~/Applications`, `aops` and `aops-server` from `~/.local/bin`, and `app`, `Server` and `setup.lock` from `~/Library/Application Support/AOPS` to the Trash; `Server` is your data, with its backups. Then delete the line that ends in `# AOPS: the aops and aops-server commands` from `~/.zprofile`. The skills the app installed for Codex and Claude may stay.
+To remove AOPS, uninstall it in Windows' list of installed apps (Settings, Apps), open Uninstall AOPS in `~/Applications` on a Mac or in the applications menu on Linux, choose Uninstall in the terminal UI, or run `aops-server uninstall`. It asks first, then stops AOPS and removes the program, its icons, the start at sign-in, the `aops` and `aops-server` commands and the AOPS skills of Codex and Claude.
+
+Your projects and their backups are never removed: the uninstall says where they stay, and the next installation opens them. A skill you changed stays, and so do the settings of the `aops` command in `~/.aops`. `aops-server uninstall --yes` asks nothing. An uninstall that was cut off is finished by running it again. AOPS 0.2.54 and earlier have no uninstall: set up the newest version, which takes the place of the earlier one, and uninstall that.
 
 ## 2 Install
 
